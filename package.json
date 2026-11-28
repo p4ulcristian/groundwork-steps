@@ -1,0 +1,7 @@
+{
+  "name": "groundwork-steps",
+  "private": true,
+  "description": "groundwork-steps's ClojureScript test build",
+  "scripts": { "test": "shadow-cljs compile test" },
+  "devDependencies": { "shadow-cljs": "3.5.7" }
+}

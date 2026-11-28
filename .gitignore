@@ -5,3 +5,8 @@
 node_modules/
 out/
 .shadow-cljs/
+node_modules/
+out/
+.shadow-cljs/
+.cpcache/
+package-lock.json

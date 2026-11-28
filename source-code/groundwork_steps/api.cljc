@@ -86,14 +86,38 @@
     (reduced context)
     context))
 
+(defn promise?
+  "Whether x is a promise: in ClojureScript a js/Promise, which a step that waits (a file, a
+   database, a fetch) returns; on the JVM never (a step there blocks and returns its context)."
+  [x]
+  #?(:cljs (instance? js/Promise x)
+     :clj  false))
+
+(defn then
+  "f called on x now, or, when x is a promise, once it has its value (a promise of f's
+   result): one call for a value that is there and one that is on its way."
+  [x f]
+  #?(:cljs (if (promise? x) (.then x f) (f x))
+     :clj  (f x)))
+
 (defn run-steps-until-answered
   "Runs each step's :enter on the context, in order, until one adds an
-   answer. Returns the last context."
+   answer. Returns the last context. In ClojureScript a step may return a
+   promise of its context: the steps after it wait for it, and the result
+   is then a promise of the last context (a rejected one when a step's
+   promise fails); steps that return their context run straight on."
   [steps context]
-  (reduce (fn [context step]
-            (stop-when-answered ((:enter step) context)))
-          context
-          steps))
+  #?(:clj  (reduce (fn [context step]
+                     (stop-when-answered ((:enter step) context)))
+                   context
+                   steps)
+     :cljs (loop [context context steps (seq steps)]
+             (if (or (nil? steps) (does-context-have-answer? context))
+               context
+               (let [after ((:enter (first steps)) context)]
+                 (if (promise? after)
+                   (.then after #(run-steps-until-answered (rest steps) %))
+                   (recur after (next steps))))))))
 
 (defn make-refusal
   "The refusal of a reason with its data (nil for a reason that carries

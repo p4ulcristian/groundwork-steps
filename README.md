@@ -16,7 +16,8 @@ io.github.p4ulcristian/groundwork-steps {:git/tag "v0.1.1" :git/sha "4a48036"}
 | name | does |
 |---|---|
 | `step-shape` | a step as a malli shape: `{:name a-keyword :enter (fn [context] context)}` |
-| `run-steps-until-answered` | runs each step's `:enter` on the context, in order, until one adds an answer; the last context |
+| `run-steps-until-answered` | runs each step's `:enter` on the context, in order, until one adds an answer; the last context. In ClojureScript a step may return a promise of its context: the rest wait, and the result is a promise ([why](decisions/2026-11-28-a-step-may-return-a-promise-in-clojurescript.md)) |
+| `promise?` `then` | whether a value is a promise (never on the JVM); `(then x f)`: f now, or once x's promise has its value |
 | `add-answer-to-context` `does-context-have-answer?` | the answer, at `:groundwork-steps/answer`; whether one is there |
 | `make-refusal` `refuse` | a refusal, `{:groundwork-steps/refused reason :groundwork-steps/data data}`; a step answering with one |
 | `is-error-answer?` | a refusal rather than data: a map carrying `:groundwork-steps/refused` |

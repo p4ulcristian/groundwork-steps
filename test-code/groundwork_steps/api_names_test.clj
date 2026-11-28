@@ -8,5 +8,5 @@
 (deftest the-api-names
   (is (= '#{step-shape refusals
            run-steps-until-answered add-answer-to-context does-context-have-answer?
-           make-refusal refuse is-error-answer?}
+           make-refusal refuse is-error-answer? promise? then}
          (set (keys (ns-publics 'groundwork-steps.api))))))

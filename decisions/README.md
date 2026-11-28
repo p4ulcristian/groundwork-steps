@@ -7,3 +7,4 @@ groundwork-steps was cut out of groundwork-bridge on 2026-10-24. How steps came 
 ## In force
 
 - [groundwork-steps is its own library: the steps and the answer's shape the libraries share](2026-10-24-groundwork-steps-is-its-own-library.md)
+- [A step may return a promise in ClojureScript](2026-11-28-a-step-may-return-a-promise-in-clojurescript.md) (v0.2.0)
