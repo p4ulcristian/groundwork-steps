@@ -8,7 +8,7 @@ a refusal. One file for both sides, `groundwork-steps.api` (`.cljc`), with
 no dependencies.
 
 ```clojure
-io.github.p4ulcristian/groundwork-steps {:git/tag "v0.1.1" :git/sha "4a48036"}
+io.github.p4ulcristian/groundwork-steps {:git/tag "v0.2.0" :git/sha "6485475"}
 ```
 
 ## The api
